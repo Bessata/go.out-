@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Date?</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      height: 100vh;
+      font-family: "Segoe UI", sans-serif;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .card {
+      background: white;
+      padding: 25px;
+      width: 90%;
+      max-width: 360px;
+      border-radius: 20px;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+      text-align: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    h2 {
+      font-size: 22px;
+      min-height: 80px;
+      transition: 0.3s;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    button {
+      flex: 1;
+      padding: 12px;
+      font-size: 16px;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+    }
+
+    .yes {
+      background: #ff4d6d;
+      color: white;
+    }
+
+    .no {
+      background: #eee;
+    }
+
+    /* 💖 HEARTS */
+    .heart {
+      position: fixed;
+      bottom: 20px;
+      font-size: 22px;
+      animation: floatUp 1.5s ease-out forwards;
+      pointer-events: none;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-120px) scale(1.5);
+        opacity: 0;
+      }
+    }
+
+    /* 👇 NEW STYLE FOR THE CREDIT TEXT 👇 */
+    .credit {
+      position: fixed;
+      bottom: 15px;
+      width: 100%;
+      text-align: center;
+      color: white;
+      font-size: 14px;
+      opacity: 0.8;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h2 id="text">Do you want to go on a date with me? 💕</h2>
+
+    <div class="buttons">
+      <button class="yes" onclick="sayYes()">Yes 💖</button>
+      <button class="no" onclick="sayNo()">No 😢</button>
+    </div>
+
+    <audio id="clickSound" src="https://assets.mixkit.co/active_storage/sfx/3005/3005-preview.mp3"></audio>
+    <audio id="yesSound" src="https://assets.mixkit.co/active_storage/sfx/520/520-preview.mp3"></audio>
+  </div>
+
+  <script>
+    const originalText = "Do you want to go on a date with me? 💕";
+
+    const noResponses = [
+      "Are you sure? I was really excited 😔",
+      "What if I asked a little nicer? 🥺",
+      "No pressure… but think about it again 👀",
+      "Wow, still no? You’re strong 😅",
+      "Okay okay… let’s reset 😄"
+    ];
+
+    let index = 0;
+
+    function sayNo() {
+      document.getElementById("clickSound").play();
+      const text = document.getElementById("text");
+
+      if (index < noResponses.length) {
+        text.innerText = noResponses[index];
+        index++;
+      } else {
+        text.innerText = originalText;
+        index = 0;
+      }
+    }
+
+    function sayYes() {
+      document.getElementById("yesSound").play();
+      document.getElementById("text").innerText =
+        "YAY!! 🥰 I knew it! This just made my day 💕✨";
+
+      createHearts();
+    }
+
+    function createHearts() {
+      const hearts = ["💖", "💕", "❤️"];
+
+      for (let i = 0; i < 12; i++) {
+        const heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerText = hearts[Math.floor(Math.random() * hearts.length)];
+
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = (1 + Math.random()) + "s";
+
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+          heart.remove();
+        }, 1500);
+      }
+    }
+  </script>
+  
+  <div class="credit">by Bessat Adel</div>
+
+</body>
+</html>
